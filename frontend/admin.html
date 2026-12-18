@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Crust Bakery · Staff</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">🥖 Golden Crust · Staff</a>
+    <nav>
+      <a href="index.html">Back to shop</a>
+      <button id="logoutBtn" class="cart-btn hidden" type="button">Log out</button>
+    </nav>
+  </header>
+
+  <section id="loginView" class="panel login">
+    <h2>Staff login</h2>
+    <form id="loginForm" class="form">
+      <label>Admin token
+        <input name="token" type="password" required autocomplete="current-password" />
+      </label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <main id="adminView" class="admin-main hidden">
+    <div class="tabs">
+      <button class="chip active" data-tab="orders" type="button">Orders</button>
+      <button class="chip" data-tab="products" type="button">Products</button>
+    </div>
+
+    <section id="ordersTab" class="panel">
+      <div class="inline-form">
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="preparing">Preparing</option>
+          <option value="ready">Ready</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <button id="refreshOrders" class="primary small" type="button">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Customer</th><th>Pickup</th><th>Items</th><th>Total</th><th>Status</th></tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="productsTab" class="panel hidden">
+      <h3>Add product</h3>
+      <form id="productForm" class="grid-form">
+        <label>Name <input name="name" required minlength="2" maxlength="120" /></label>
+        <label>Category <input name="category" required minlength="2" maxlength="60" /></label>
+        <label>Price (₹) <input name="price" type="number" step="0.01" min="0.01" required /></label>
+        <label>Stock <input name="stock" type="number" min="0" value="10" required /></label>
+        <label>Emoji <input name="image_emoji" maxlength="8" value="🥐" /></label>
+        <label class="wide">Description <input name="description" maxlength="500" /></label>
+        <button class="primary" type="submit">Add product</button>
+      </form>
+
+      <h3 style="margin-top:1.5rem">Catalogue</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

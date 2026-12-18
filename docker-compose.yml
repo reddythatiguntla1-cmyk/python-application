@@ -1,0 +1,42 @@
+services:
+  # PostgreSQL database (db) - private, reachable only from api-server
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: bakery
+      POSTGRES_USER: bakery
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bakery_pass}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bakery -d bakery"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Python REST API (api-server) - private, port 8080
+  api-server:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql+psycopg://bakery:${POSTGRES_PASSWORD:-bakery_pass}@db:5432/bakery
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-change-me-admin-token}
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Storefront + staff UI (bamboo-store) - public, port 18080 on the host
+  bamboo-store:
+    build: ./frontend
+    environment:
+      APPLYN_PROXY: http://api-server:8080
+    ports:
+      - "18080:80"
+    depends_on:
+      - api-server
+
+volumes:
+  pgdata:

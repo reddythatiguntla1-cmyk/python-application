@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Crust Bakery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#shop">🥖 Golden Crust Bakery</a>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#track">Track order</a>
+      <a href="admin.html">Staff</a>
+      <button id="cartToggle" class="cart-btn" type="button">🛒 Cart <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Freshly baked, every morning.</h1>
+    <p>Order ahead and pick up warm bakes at the time that suits you.</p>
+  </section>
+
+  <main class="layout">
+    <section id="shop" class="shop">
+      <div id="filters" class="filters" role="tablist" aria-label="Categories"></div>
+      <div id="productGrid" class="grid"></div>
+      <p id="emptyState" class="muted hidden">No products in this category right now.</p>
+    </section>
+
+    <aside id="cart" class="cart" aria-label="Shopping cart">
+      <h2>Your cart</h2>
+      <p id="cartEmpty" class="muted">Your cart is empty. Add something tasty!</p>
+      <ul id="cartItems" class="cart-items"></ul>
+      <p class="cart-total">Total <strong id="cartTotal">₹0</strong></p>
+
+      <form id="checkoutForm" class="form">
+        <h3>Pickup details</h3>
+        <label>Name
+          <input name="customer_name" required minlength="2" maxlength="120" autocomplete="name" />
+        </label>
+        <label>Phone
+          <input name="phone" required inputmode="tel" pattern="\+?[0-9][0-9\s-]{6,18}" placeholder="+91 98765 43210" />
+        </label>
+        <label>Pickup time
+          <input name="pickup_time" type="datetime-local" required />
+        </label>
+        <button id="placeOrder" class="primary" type="submit">Place order</button>
+      </form>
+    </aside>
+  </main>
+
+  <section id="track" class="track">
+    <h2>Track your order</h2>
+    <form id="trackForm" class="inline-form">
+      <input name="phone" required minlength="7" placeholder="Phone number used at checkout" />
+      <button class="primary" type="submit">Find orders</button>
+    </form>
+    <div id="trackResults" class="track-results"></div>
+  </section>
+
+  <footer class="footer">© Golden Crust Bakery · College project demo</footer>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
